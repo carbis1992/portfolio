@@ -3,10 +3,11 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  ssr: true,
+  ssr: false,
   nitro: {
     prerender: {
-      routes: ['/']
+      routes: ['/'],
+      crawlLinks: true
     }
   },
   
@@ -37,12 +38,8 @@ export default defineNuxtConfig({
       ]
     }
   },
-
-  // CSS configuration 
   css: [],
-
-  // SEO optimization
   experimental: {
-    payloadExtraction: true
+    payloadExtraction: false
   }
 })
