@@ -3,9 +3,17 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  ssr: true,
+  nitro: {
+    prerender: {
+      routes: ['/']
+    }
+  },
   
   // App configuration
   app: {
+    baseURL: '/portfolio/',
+    buildAssetsDir: 'assets/',
     head: {
       title: 'Frontend Developer - Portfolio',
       meta: [
@@ -30,18 +38,11 @@ export default defineNuxtConfig({
     }
   },
 
-  // CSS configuration
+  // CSS configuration 
   css: [],
-
-  // Build configuration
-  nitro: {
-    prerender: {
-      routes: ['/']
-    }
-  },
 
   // SEO optimization
   experimental: {
-    payloadExtraction: false
+    payloadExtraction: true
   }
 })
